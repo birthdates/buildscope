@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Nim
+        uses: jiro4989/setup-nim-action@v2
+        with:
+          nim-version: stable
+
+      - name: Run unit & integration tests
+        run: make test
+
+      - name: Build release binary
+        run: make release
+
+      - name: Smoke test demo workspace scan
+        run: ./bin/buildscope scan --dir demo --json | head -n 40

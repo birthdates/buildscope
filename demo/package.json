@@ -1,0 +1,27 @@
+{
+  "name": "acme-cloud-dashboard",
+  "version": "2.4.0",
+  "license": "MIT",
+  "dependencies": {
+    "react": "^18.3.1",
+    "express": "^4.21.0",
+    "zod": "^3.23.8",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "vite": "^5.4.0",
+    "typescript": "^5.6.2"
+  },
+  "buildscope": {
+    "packages": {
+      "react@18.3.1": { "license": "MIT", "sizeKb": 310, "deps": ["loose-envify@1.4.0", "scheduler@0.23.2"] },
+      "express@4.21.0": { "license": "MIT", "sizeKb": 520, "deps": ["body-parser@1.20.3", "router-core@2.1.0"] },
+      "router-core@2.1.0": { "license": "MIT", "sizeKb": 140, "deps": ["path-utils@1.1.0"] },
+      "path-utils@1.1.0": { "license": "MIT", "sizeKb": 95, "deps": ["router-core@2.1.0"] },
+      "lodash@4.17.21": { "license": "MIT", "sizeKb": 1420, "deps": [] },
+      "lodash@4.17.15": { "license": "MIT", "sizeKb": 1380, "deps": [] },
+      "legacy-crypto-gpl@1.0.4": { "license": "GPL-3.0", "sizeKb": 640, "deps": ["lodash@4.17.15"] },
+      "body-parser@1.20.3": { "license": "MIT", "sizeKb": 180, "deps": ["legacy-crypto-gpl@1.0.4"] }
+    }
+  }
+}

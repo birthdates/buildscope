@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BuildScope — Dependency Graph &amp; License Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">BS</div>
+        <div>
+          <h1>BuildScope</h1>
+          <p id="workspace-path">Loading workspace...</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <span class="badge badge-nim">Nim Engine</span>
+        <div class="health-pill">
+          <span class="health-dot" id="health-dot"></span>
+          <span>Health</span>
+          <strong id="health-score">--</strong>
+        </div>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card">
+        <span class="kpi-label">Total Packages</span>
+        <strong class="kpi-value" id="kpi-packages">-</strong>
+        <span class="kpi-sub" id="kpi-manifests">-</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Dependency Edges</span>
+        <strong class="kpi-value" id="kpi-edges">-</strong>
+        <span class="kpi-sub" id="kpi-depth">Max depth -</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Circular Cycles</span>
+        <strong class="kpi-value" id="kpi-cycles">-</strong>
+        <span class="kpi-sub">Tarjan SCC detection</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Duplicate Versions</span>
+        <strong class="kpi-value" id="kpi-dupes">-</strong>
+        <span class="kpi-sub">Version skew alerts</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">High-Risk Licenses</span>
+        <strong class="kpi-value" id="kpi-licenses">-</strong>
+        <span class="kpi-sub">SPDX policy audit</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Est. Install Weight</span>
+        <strong class="kpi-value" id="kpi-size">-</strong>
+        <span class="kpi-sub">Across all ecosystems</span>
+      </div>
+    </section>
+
+    <nav class="filter-bar">
+      <div class="eco-tabs" id="eco-tabs">
+        <button class="tab active" data-eco="all">All Ecosystems</button>
+        <button class="tab" data-eco="npm">npm</button>
+        <button class="tab" data-eco="cargo">cargo</button>
+        <button class="tab" data-eco="go">go</button>
+        <button class="tab" data-eco="nim">nim</button>
+      </div>
+      <div class="search-wrap">
+        <input type="text" id="search-input" placeholder="Search packages, licenses, files..." />
+      </div>
+    </nav>
+
+    <main class="main-grid">
+      <section class="panel graph-panel">
+        <div class="panel-header">
+          <h2>Dependency Graph</h2>
+          <div class="legend">
+            <span><i class="dot root"></i>Root</span>
+            <span><i class="dot npm"></i>npm</span>
+            <span><i class="dot cargo"></i>cargo</span>
+            <span><i class="dot go"></i>go</span>
+            <span><i class="dot nim"></i>nim</span>
+            <span><i class="dot cycle"></i>Cycle</span>
+          </div>
+        </div>
+        <div class="graph-wrap">
+          <svg id="dep-graph" viewBox="0 0 880 460" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </section>
+
+      <aside class="panel inspector-panel">
+        <div class="panel-header">
+          <h2>Findings &amp; Alerts</h2>
+        </div>
+        <div class="findings-list" id="findings-list"></div>
+      </aside>
+    </main>
+
+    <section class="panel table-panel">
+      <div class="panel-header">
+        <h2>Package Inventory</h2>
+        <span class="muted" id="table-count">0 packages</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Package</th>
+              <th>Ecosystem</th>
+              <th>Version</th>
+              <th>Kind</th>
+              <th>Depth</th>
+              <th>Blast Radius</th>
+              <th>Est. Size</th>
+              <th>License</th>
+            </tr>
+          </thead>
+          <tbody id="pkg-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
